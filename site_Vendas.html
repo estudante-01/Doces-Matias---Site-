@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Doces Matias</title>
+
+</head>
+
+
+<body>
+
+<header align="center">
+
+    <h1>🍰 Doces Matias</h1>
+
+    <p>
+        <i>Os melhores doces para deixar seu dia mais gostoso!</i>
+    </p>
+
+    <hr>
+
+    <a href="#produtos">Produtos</a> |
+    <a href="#vendas">Vendas</a> |
+    <a href="#sobre">Sobre nós</a>
+
+</header>
+
+
+<main>
+
+    <section align="center">
+
+        <h2>🍬 Bem-vindo à Doces Matias!</h2>
+
+        <p>
+            Encontre bolos, brigadeiros, brownies,
+            pudins e outros doces deliciosos.
+        </p>
+
+        <p>
+            Escolha seus doces favoritos e clique em
+            <strong>"Comprar"</strong>.
+        </p>
+
+    </section>
+
+
+    <hr>
+
+    <section id="produtos">
+
+        <h2 align="center">🍭 Nossos produtos</h2>
+
+        <div id="listaProdutos"></div>
+
+    </section>
+
+
+    <hr>
+
+    <section id="vendas" align="center">
+
+        <h2>🛒 Confirmar compra</h2>
+
+        <h3>Produtos selecionados:</h3>
+
+        <div id="carrinho">
+
+            <p>
+                Nenhum produto selecionado.
+            </p>
+
+        </div>
+
+
+        <h3 id="totalCarrinho">
+            💰 Total: R$ 0,00
+        </h3>
+
+
+        <button onclick="confirmarCompra()">
+            ✅ Confirmar compra
+        </button>
+
+
+        <button onclick="limparCarrinho()">
+            🗑️ Limpar carrinho
+        </button>
+
+
+        <h3 id="mensagem">
+            Nenhuma compra realizada.
+        </h3>
+
+
+        <hr>
+
+
+        <h2>📊 Resumo das vendas</h2>
+
+        <p id="total">
+            💰 Total vendido: R$ 0,00
+        </p>
+
+        <p id="quantidade">
+            🛍️ Produtos vendidos: 0
+        </p>
+
+
+        <button onclick="limparVendas()">
+            🔄 Limpar vendas
+        </button>
+
+    </section>
+
+
+    <hr>
+
+
+    <section id="sobre" align="center">
+
+        <h2>❤️ Sobre a Doces Matias</h2>
+
+        <p>
+            A Doces Matias oferece doces deliciosos
+            feitos com carinho e dedicação.
+        </p>
+
+        <p>
+            Trabalhamos com bolos, brigadeiros,
+            brownies, pudins e outros doces.
+        </p>
+
+    </section>
+
+</main>
+
+
+<hr>
+
+
+<footer align="center">
+
+    <p>
+        <strong>🍰 Doces Matias</strong>
+    </p>
+
+    <p>
+        Doces que deixam seu dia mais feliz!
+    </p>
+
+    <p>
+        © 2026 Doces Matias
+    </p>
+
+</footer>
+
+
+<script>
+
+
+    const produtos = [
+
+        {
+            nome: "Bolo de Chocolate",
+            preco: 20,
+            estoque: 10,
+            descricao: "Delicioso bolo de chocolate, macio e saboroso, perfeito para qualquer momento.",
+            imagem: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80"
+        },
+
+        {
+            nome: "Bolo de Cenoura",
+            preco: 25,
+            estoque: 10,
+            descricao: "Bolo de cenoura fofinho com uma deliciosa cobertura de chocolate.",
+            imagem: "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=500&q=80"
+        },
+
+        {
+            nome: "Bolo de Cenoura com Chocolate",
+            preco: 28,
+            estoque: 10,
+            descricao: "Bolo de cenoura fofinho acompanhado de uma cobertura especial de chocolate.",
+            imagem: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=500&q=80"
+        },
+
+        {
+            nome: "Brigadeiro",
+            preco: 4,
+            estoque: 20,
+            descricao: "Brigadeiro tradicional, cremoso e feito com muito chocolate.",
+            imagem: "https://images.unsplash.com/photo-1575377427642-087cf684f29d?auto=format&fit=crop&w=500&q=80"
+        },
+
+        {
+            nome: "Brigadeiro de Nutella",
+            preco: 5.50,
+            estoque: 20,
+            descricao: "Brigadeiro cremoso feito com chocolate e Nutella.",
+            imagem: "https://images.unsplash.com/photo-1582176604856-e824b4736522?auto=format&fit=crop&w=500&q=80"
+        },
+
+        {
+            nome: "Cheesecake de Morango",
+            preco: 14,
+            estoque: 10,
+            descricao: "Cheesecake cremoso com uma deliciosa cobertura de morango.",
+            imagem: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=500&q=80"
+        },
+
+        {
+            nome: "Brownie",
+            preco: 8,
+            estoque: 15,
+            descricao: "Brownie de chocolate com textura macia e sabor intenso.",
+            imagem: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=80"
+        },
+
+        {
+            nome: "Pudim",
+            preco: 12,
+            estoque: 10,
+            descricao: "Pudim cremoso com calda de caramelo, preparado de forma caseira.",
+            imagem: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=500&q=80"
+        },
+
+        {
+            nome: "Cupcake de Chocolate",
+            preco: 7,
+            estoque: 15,
+            descricao: "Pequeno bolo de chocolate com uma deliciosa cobertura.",
+            imagem: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=500&q=80"
+        },
+
+        {
+            nome: "Morango com Chocolate",
+            preco: 6,
+            estoque: 15,
+            descricao: "Morango fresco coberto com chocolate. Uma combinação simples e deliciosa.",
+            imagem: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=500&q=80"
+        }
+
+    ];
+
+
+    let carrinho = [];
+
+
+    let totalVendas = 0;
+
+    let quantidadeVendas = 0;
+
+
+    function mostrarProdutos() {
+
+        let lista = "";
+
+        produtos.forEach((produto, index) => {
+
+            lista += `
+
+                <table border="1"
+                       cellpadding="10"
+                       cellspacing="0"
+                       width="90%"
+                       align="center">
+
+                    <tr>
+
+                        <td align="center">
+
+                            <img
+                                src="${produto.imagem}"
+                                alt="${produto.nome}"
+                                width="250"
+                                height="170">
+
+                            <h2>
+                                ${produto.nome}
+                            </h2>
+
+                            <p>
+                                ${produto.descricao}
+                            </p>
+
+                            <h3>
+                                R$ ${produto.preco.toFixed(2).replace(".", ",")}
+                            </h3>
+
+                            <p id="estoque${index}">
+                                📦 Estoque: ${produto.estoque} unidades
+                            </p>
+
+                            <button onclick="adicionarCarrinho(${index})">
+                                🛒 Comprar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+                <br>
+
+            `;
+
+        });
+
+        document.getElementById("listaProdutos").innerHTML = lista;
+
+    }
+
+
+    function adicionarCarrinho(index) {
+
+        const produto = produtos[index];
+
+
+        const item = carrinho.find(
+            item => item.id === index
+        );
+
+
+        if (item) {
+
+            // Verifica o estoque disponível
+
+            if (item.quantidade < produto.estoque) {
+
+                item.quantidade++;
+
+            } else {
+
+                document.getElementById("mensagem").innerHTML =
+                    "❌ Não há mais unidades disponíveis de " +
+                    produto.nome + ".";
+
+                return;
+
+            }
+
+        } else {
+
+            carrinho.push({
+
+                id: index,
+
+                quantidade: 1
+
+            });
+
+        }
+
+
+        atualizarCarrinho();
+
+
+        document.getElementById("mensagem").innerHTML =
+            "🛒 " + produto.nome +
+            " foi adicionado ao carrinho.";
+
+    }
+
+    function atualizarCarrinho() {
+
+        const area = document.getElementById("carrinho");
+
+        let html = "";
+
+        let total = 0;
+
+
+        if (carrinho.length === 0) {
+
+            area.innerHTML =
+                "<p>Nenhum produto selecionado.</p>";
+
+            document.getElementById("totalCarrinho").innerHTML =
+                "💰 Total: R$ 0,00";
+
+            return;
+
+        }
+
+
+        carrinho.forEach((item, index) => {
+
+            const produto = produtos[item.id];
+
+            const subtotal =
+                produto.preco * item.quantidade;
+
+
+            total += subtotal;
+
+
+            html += `
+
+                <p>
+
+                    <strong>
+                        ${produto.nome}
+                    </strong>
+
+                    <br>
+
+                    Quantidade: ${item.quantidade}
+
+                    <br>
+
+                    R$ ${produto.preco.toFixed(2).replace(".", ",")}
+                    cada
+
+                    <br>
+
+                    Subtotal:
+                    R$ ${subtotal.toFixed(2).replace(".", ",")}
+
+                    <br>
+
+                    <button onclick="removerProduto(${index})">
+                        ❌ Remover
+                    </button>
+
+                </p>
+
+                <hr>
+
+            `;
+
+        });
+
+
+        area.innerHTML = html;
+
+
+        document.getElementById("totalCarrinho").innerHTML =
+            "💰 Total: R$ " +
+            total.toFixed(2).replace(".", ",");
+
+    }
+
+    function removerProduto(index) {
+
+        carrinho.splice(index, 1);
+
+        atualizarCarrinho();
+
+        document.getElementById("mensagem").innerHTML =
+            "🗑️ Produto removido do carrinho.";
+
+    }
+
+    function confirmarCompra() {
+
+        if (carrinho.length === 0) {
+
+            document.getElementById("mensagem").innerHTML =
+                "⚠️ Adicione pelo menos um produto ao carrinho.";
+
+            return;
+
+        }
+
+
+        let totalCompra = 0;
+
+        let quantidadeCompra = 0;
+
+        for (let item of carrinho) {
+
+            const produto = produtos[item.id];
+
+
+            if (item.quantidade > produto.estoque) {
+
+                document.getElementById("mensagem").innerHTML =
+                    "❌ Não há estoque suficiente de " +
+                    produto.nome + ".";
+
+                return;
+
+            }
+
+        }
+
+        carrinho.forEach(item => {
+
+            const produto = produtos[item.id];
+
+
+            produto.estoque -= item.quantidade;
+
+
+            totalCompra +=
+                produto.preco * item.quantidade;
+
+
+            quantidadeCompra +=
+                item.quantidade;
+
+        });
+
+
+        totalVendas += totalCompra;
+
+        quantidadeVendas += quantidadeCompra;
+
+
+        document.getElementById("mensagem").innerHTML =
+            "✅ Compra realizada com sucesso!";
+
+
+        document.getElementById("total").innerHTML =
+            "💰 Total vendido: R$ " +
+            totalVendas.toFixed(2).replace(".", ",");
+
+
+        document.getElementById("quantidade").innerHTML =
+            "🛍️ Produtos vendidos: " +
+            quantidadeVendas;
+
+        carrinho = [];
+
+
+        atualizarCarrinho();
+
+        mostrarProdutos();
+
+    }
+
+    function limparCarrinho() {
+
+        carrinho = [];
+
+        atualizarCarrinho();
+
+        document.getElementById("mensagem").innerHTML =
+            "🗑️ Carrinho limpo.";
+
+    }
+
+    function limparVendas() {
+
+        totalVendas = 0;
+
+        quantidadeVendas = 0;
+
+
+        document.getElementById("total").innerHTML =
+            "💰 Total vendido: R$ 0,00";
+
+
+        document.getElementById("quantidade").innerHTML =
+            "🛍️ Produtos vendidos: 0";
+
+
+        document.getElementById("mensagem").innerHTML =
+            "🔄 Vendas zeradas.";
+
+    }
+
+
+    // INICIAR SITE
+
+    mostrarProdutos();
+
+</script>
+
+</body>
+
+</html>
+```
